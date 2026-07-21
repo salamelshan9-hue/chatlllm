@@ -1,28 +1,25 @@
 import { Router } from 'express';
 import { authenticate } from '../middleware/auth.middleware';
+import { listTasks, createTask, getTask, deleteTask } from '../controllers/task.controller';
 
 const router = Router();
 
 /**
  * Task routes.
- * Controllers are wired up in the feature/task-crud branch.
  */
 
 router.use(authenticate);
 
 // GET /api/tasks
-router.get('/', (_req, res) => {
-  res.status(501).json({ success: false, message: 'Not implemented' });
-});
+router.get('/', listTasks);
 
 // POST /api/tasks
-router.post('/', (_req, res) => {
-  res.status(501).json({ success: false, message: 'Not implemented' });
-});
+router.post('/', createTask);
+
+// GET /api/tasks/:id
+router.get('/:id', getTask);
 
 // DELETE /api/tasks/:id
-router.delete('/:id', (_req, res) => {
-  res.status(501).json({ success: false, message: 'Not implemented' });
-});
+router.delete('/:id', deleteTask);
 
 export default router;
